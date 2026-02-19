@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Onboarding — Sumu Stationery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F8F5EF;
+  --paper: #FDFBF7;
+  --gold: #C9A84C;
+  --gold-light: #DFC07A;
+  --gold-faint: #F5EED8;
+  --ink: #1A1714;
+  --ink-soft: #3C3430;
+  --ink-muted: #7B6E65;
+  --border: #DDD5C4;
+  --border-light: #EDE7D9;
+  --red: #9B2C2C;
+  --green: #2A4A3A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(201,168,76,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(201,168,76,0.05) 0%, transparent 55%);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.page-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 52px 24px 80px;
+}
+
+/* === LETTER SHEET === */
+.letter-sheet {
+  background: var(--paper);
+  position: relative;
+  box-shadow:
+    0 2px 4px rgba(30,20,10,0.05),
+    0 8px 24px rgba(30,20,10,0.07),
+    0 20px 60px rgba(30,20,10,0.07);
+  border: 1px solid rgba(221,213,196,0.8);
+}
+
+/* Ruled line texture */
+.letter-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 31px,
+    rgba(201,168,76,0.045) 31px, rgba(201,168,76,0.045) 32px
+  );
+  z-index: 0;
+}
+
+/* Corner brackets */
+.c { position: absolute; width: 32px; height: 32px; z-index: 2; }
+.c::before, .c::after { content: ''; position: absolute; background: var(--gold); }
+.c::before { width: 1px; height: 100%; top: 0; }
+.c::after  { height: 1px; width: 100%; left: 0; }
+.c-tl { top: 16px; left: 16px; }
+.c-tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.c-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.c-br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+/* === LETTERHEAD === */
+.letterhead {
+  position: relative;
+  z-index: 1;
+  padding: 52px 72px 36px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.lh-ornament {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 30px;
+}
+.lh-ornament::before, .lh-ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+.lh-ornament span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; color: var(--gold); letter-spacing: 5px;
+}
+
+.monogram {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  border: 1px solid var(--gold);
+  margin-bottom: 14px;
+  position: relative;
+}
+.monogram::before { content: ''; position: absolute; top: -3px; left: -3px; width: 6px; height: 6px; background: var(--gold); }
+.monogram::after  { content: ''; position: absolute; bottom: -3px; right: -3px; width: 6px; height: 6px; background: var(--gold); }
+.monogram-inner { position: relative; z-index: 1; }
+.monogram-inner::before { content: ''; position: absolute; top: -3px; right: -3px; width: 6px; height: 6px; background: var(--gold); }
+.monogram-inner::after  { content: ''; position: absolute; bottom: -3px; left: -3px; width: 6px; height: 6px; background: var(--gold); }
+.monogram span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 500;
+  color: var(--gold); letter-spacing: 2px;
+}
+
+.company-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--ink);
+  line-height: 1; margin-bottom: 7px;
+}
+.company-sub {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: 26px;
+}
+
+.title-badge {
+  display: inline-block;
+  background: var(--ink);
+  padding: 9px 40px;
+}
+.title-badge span {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.45em; text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* === PROGRESS === */
+.progress-wrap { height: 2px; background: var(--border-light); position: relative; z-index: 1; }
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transition: width 0.5s ease;
+}
+
+/* === FORM BODY === */
+.form-body { position: relative; z-index: 1; padding: 0 72px 56px; }
+
+/* === SECTIONS === */
+.section {
+  padding: 38px 0 28px;
+  border-bottom: 1px solid var(--border-light);
+}
+.section:last-of-type { border-bottom: none; }
+
+.sec-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.sec-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 300; font-style: italic;
+  color: var(--gold-light); line-height: 1; min-width: 38px;
+}
+.sec-meta { flex: 1; }
+.sec-title {
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--ink); margin-bottom: 2px;
+}
+.sec-desc { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.04em; }
+.sec-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+/* === FIELD GRIDS === */
+.fg { display: grid; gap: 22px 28px; }
+.fg2 { grid-template-columns: 1fr 1fr; }
+.fg3 { grid-template-columns: 1fr 1fr 1fr; }
+.f-span2 { grid-column: span 2; }
+.f-full  { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; }
+
+.f-label {
+  font-size: 8.5px; font-weight: 600;
+  letter-spacing: 0.27em; text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: 5px;
+  display: flex; align-items: center; gap: 4px;
+}
+.req { color: var(--gold); font-size: 12px; line-height: 1; margin-top: -1px; }
+.hint {
+  margin-left: auto;
+  font-size: 9px; font-weight: 300; font-style: italic;
+  letter-spacing: 0.05em;
+  color: var(--border);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.fw { position: relative; }
+.fw::after {
+  content: '';
+  position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.3s ease, left 0.3s ease;
+  pointer-events: none;
+}
+.fw:focus-within::after { width: 100%; left: 0; }
+
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="number"], input[type="url"], select, textarea {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid var(--border);
+  padding: 8px 0 7px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-weight: 400;
+  color: var(--ink); outline: none;
+  border-radius: 0; -webkit-appearance: none; appearance: none;
+  transition: border-color 0.2s;
+  letter-spacing: 0.02em;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--border); font-style: italic; font-weight: 300;
+}
+input:focus, select:focus, textarea:focus { border-bottom-color: var(--gold); }
+
+select {
+  cursor: pointer; padding-right: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 2px center;
+}
+select option { font-family: 'Jost', sans-serif; font-size: 14px; }
+textarea { resize: vertical; min-height: 72px; line-height: 1.7; padding-top: 6px; }
+
+/* Sub-section label */
+.sub-label {
+  font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 4px;
+}
+.sub-label.muted { color: var(--ink-muted); }
+
+/* === CHECKBOX TOGGLE === */
+.toggle-wrap {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px;
+  background: var(--gold-faint);
+  border: 1px solid var(--border);
+  cursor: pointer; user-select: none; margin-bottom: 20px;
+  transition: background 0.2s;
+}
+.toggle-wrap:hover { background: #EDE0C4; }
+.toggle-box {
+  width: 15px; height: 15px;
+  border: 1px solid var(--gold); background: transparent;
+  position: relative; flex-shrink: 0; transition: background 0.2s;
+}
+.toggle-box.on { background: var(--gold); }
+.toggle-box.on::after {
+  content: '';
+  position: absolute; top: 1px; left: 4px;
+  width: 5px; height: 9px;
+  border: 1.5px solid #fff;
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+.toggle-text {
+  font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* === FILE UPLOAD === */
+.upload-card {
+  border: 1px dashed var(--border);
+  padding: 13px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-card:hover { border-color: var(--gold); background: var(--gold-faint); }
+.upload-card input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  border: none; padding: 0; width: 100%; height: 100%;
+}
+.upload-ic { font-size: 20px; color: var(--gold); flex-shrink: 0; line-height: 1; }
+.upload-meta { flex: 1; overflow: hidden; }
+.upload-title { font-size: 8.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+.upload-file {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--ink-muted); font-style: italic;
+  margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* === FOOTER === */
+.form-footer {
+  position: relative; z-index: 1;
+  padding: 0 72px 56px; text-align: center;
+}
+.foot-rule {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 30px;
+}
+.foot-rule::before, .foot-rule::after {
+  content: ''; flex: 1; height: 1px; background: var(--border-light);
+}
+.foot-rule span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--gold); letter-spacing: 6px;
+}
+
+.submit-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; font-style: italic;
+  color: var(--ink-muted); margin-bottom: 26px; letter-spacing: 0.03em;
+}
+
+.submit-btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--ink); color: #F8F5EF;
+  border: none; padding: 18px 68px;
+  font-family: 'Jost', sans-serif;
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.44em; text-transform: uppercase;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: color 0.35s;
+}
+.submit-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.submit-btn:hover::before { transform: scaleX(1); }
+.submit-btn:hover { color: var(--ink); }
+.submit-btn > * { position: relative; z-index: 1; }
+.submit-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+.spinner {
+  display: none; width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.copyright {
+  margin-top: 28px; font-size: 8.5px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--border);
+}
+
+/* === TOAST === */
+.toast {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  padding: 14px 36px;
+  font-family: 'Jost', sans-serif;
+  font-size: 9.5px; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+}
+.toast.success { background: var(--green); color: #fff; }
+.toast.error   { background: var(--red);   color: #fff; }
+.toast.show    { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+  .letterhead, .form-body, .form-footer { padding-left: 28px; padding-right: 28px; }
+  .fg2, .fg3 { grid-template-columns: 1fr; }
+  .f-span2 { grid-column: span 1; }
+  .company-name { font-size: 28px; }
+  .c { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+<div class="letter-sheet">
+
+  <!-- Corner brackets -->
+  <div class="c c-tl"></div><div class="c c-tr"></div>
+  <div class="c c-bl"></div><div class="c c-br"></div>
+
+  <!-- ══ LETTERHEAD ══ -->
+  <div class="letterhead">
+    <div class="lh-ornament"><span>✦ ✦ ✦</span></div>
+    <div class="monogram">
+      <div class="monogram-inner"><span>SS</span></div>
+    </div>
+    <div class="company-name">Sumu Stationery</div>
+    <div class="company-sub">Fine Stationery &amp; Paper Goods · Est. 2025</div>
+    <div class="title-badge"><span>Vendor Onboarding Form</span></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap"><div class="progress-fill" id="pf"></div></div>
+
+  <!-- ══ FORM ══ -->
+  <form id="vf" novalidate>
+    <div class="form-body">
+
+      <!-- § 1 Vendor Basic Details -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">01</div>
+          <div class="sec-meta">
+            <div class="sec-title">Vendor Basic Details</div>
+            <div class="sec-desc">Primary identification of your business entity</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="field f-full">
+            <div class="f-label">Vendor Name <span class="req">*</span><span class="hint">Max 80 characters</span></div>
+            <div class="fw"><input type="text" name="vendorName" maxlength="80" placeholder="Enter your business / vendor name" required></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 2 Identification & Compliance -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">02</div>
+          <div class="sec-meta">
+            <div class="sec-title">Identification &amp; Compliance</div>
+            <div class="sec-desc">Tax registration, GST &amp; compliance documents</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+
+        <div class="toggle-wrap" id="notRegToggle">
+          <div class="toggle-box" id="notRegBox"></div>
+          <div class="toggle-text">Not a Registered Vendor</div>
+          <input type="checkbox" name="notRegistered" id="notReg" style="display:none">
+        </div>
+
+        <div id="complianceArea">
+          <div class="fg fg2" style="margin-bottom:24px;">
+            <div class="field">
+              <div class="f-label">PAN <span class="req">*</span><span class="hint">Format: ABCDE1234F</span></div>
+              <div class="fw"><input type="text" name="pan" maxlength="10" placeholder="ABCDE1234F" required></div>
+            </div>
+            <div class="field">
+              <div class="f-label">MSME Certificate Number<span class="hint">Max 20 chars</span></div>
+              <div class="fw"><input type="text" name="msmeCertNo" maxlength="20" placeholder="MSME certificate number"></div>
+            </div>
+            <div class="field">
+              <div class="f-label">Registration Number<span class="hint">Max 20 chars</span></div>
+              <div class="fw"><input type="text" name="regNo" maxlength="20" placeholder="Business registration number"></div>
+            </div>
+            <div class="field">
+              <div class="f-label">GSTIN Number <span class="req">*</span><span class="hint">15-digit GST</span></div>
+              <div class="fw"><input type="text" name="gstin" maxlength="15" placeholder="22AAAAA0000A1Z5" required></div>
+            </div>
+            <div class="field">
+              <div class="f-label">Vendor Withholding Tax (%)<span class="hint">0–100</span></div>
+              <div class="fw"><input type="number" name="withholdingTax" min="0" max="100" step="0.01" placeholder="e.g. 10"></div>
+            </div>
+          </div>
+
+          <!-- Document Uploads -->
+          <div class="fg fg2">
+            <div class="field">
+              <div class="f-label">Upload PAN</div>
+              <label class="upload-card">
+                <input type="file" name="uploadPAN" accept=".pdf,.jpg,.jpeg,.png" data-target="fn-pan">
+                <div class="upload-ic">⊕</div>
+                <div class="upload-meta">
+                  <div class="upload-title">PAN Document</div>
+                  <div class="upload-file" id="fn-pan">Click to choose file…</div>
+                </div>
+              </label>
+            </div>
+            <div class="field">
+              <div class="f-label">Upload MSME Certificate</div>
+              <label class="upload-card">
+                <input type="file" name="uploadMSME" accept=".pdf,.jpg,.jpeg,.png" data-target="fn-msme">
+                <div class="upload-ic">⊕</div>
+                <div class="upload-meta">
+                  <div class="upload-title">MSME Certificate</div>
+                  <div class="upload-file" id="fn-msme">Click to choose file…</div>
+                </div>
+              </label>
+            </div>
+            <div class="field">
+              <div class="f-label">Upload Registration Document</div>
+              <label class="upload-card">
+                <input type="file" name="uploadReg" accept=".pdf,.jpg,.jpeg,.png" data-target="fn-reg">
+                <div class="upload-ic">⊕</div>
+                <div class="upload-meta">
+                  <div class="upload-title">Registration Document</div>
+                  <div class="upload-file" id="fn-reg">Click to choose file…</div>
+                </div>
+              </label>
+            </div>
+            <div class="field">
+              <div class="f-label">Upload GSTIN</div>
+              <label class="upload-card">
+                <input type="file" name="uploadGSTIN" accept=".pdf,.jpg,.jpeg,.png" data-target="fn-gst">
+                <div class="upload-ic">⊕</div>
+                <div class="upload-meta">
+                  <div class="upload-title">GSTIN Certificate</div>
+                  <div class="upload-file" id="fn-gst">Click to choose file…</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 3 Address -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">03</div>
+          <div class="sec-meta">
+            <div class="sec-title">Address &amp; Location Details</div>
+            <div class="sec-desc">Registered business address</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="field f-full">
+            <div class="f-label">Address Line 1 <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="address1" placeholder="Street address, building name" required></div>
+          </div>
+          <div class="field f-full">
+            <div class="f-label">Address Line 2</div>
+            <div class="fw"><input type="text" name="address2" placeholder="Area, locality"></div>
+          </div>
+          <div class="field f-full">
+            <div class="f-label">Address Line 3</div>
+            <div class="fw"><input type="text" name="address3" placeholder="Landmark (optional)"></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Postal Code <span class="req">*</span><span class="hint">6-digit PIN</span></div>
+            <div class="fw"><input type="text" name="postalCode" maxlength="6" placeholder="400001" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">City <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="city" placeholder="City" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Country / Region <span class="req">*</span></div>
+            <div class="fw"><select name="country" required><option value="">Select Country</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>American Samoa</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Antarctica</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei Darussalam</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Congo, the Democratic Republic of the</option><option>Costa Rica</option><option>Côte d'Ivoire</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option selected>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Korea, Democratic People's Republic of</option><option>Korea, Republic of</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Lao People's Democratic Republic</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macao</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia, Federated States of</option><option>Moldova, Republic of</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russian Federation</option><option>Rwanda</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syrian Arab Republic</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania, United Republic of</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Türkiye</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Venezuela</option><option>Viet Nam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">State <span class="req">*</span></div>
+            <div class="fw"><select name="state" required><option value="">Select State</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli</option><option>Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">State Code <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="stateCode" maxlength="4" placeholder="e.g. MH" required></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 4 Contact -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">04</div>
+          <div class="sec-meta">
+            <div class="sec-title">Contact Information</div>
+            <div class="sec-desc">Primary and secondary points of contact</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="sub-label" style="margin-bottom:16px;">Primary Contact</div>
+        <div class="fg fg3" style="margin-bottom:28px;">
+          <div class="field">
+            <div class="f-label">Primary Mobile <span class="req">*</span></div>
+            <div class="fw"><input type="tel" name="primaryMobile" placeholder="+91 98765 43210" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Primary Contact Name <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="primaryName" placeholder="Full name" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Primary Email ID <span class="req">*</span></div>
+            <div class="fw"><input type="email" name="primaryEmail" placeholder="name@company.com" required></div>
+          </div>
+        </div>
+        <div class="sub-label muted" style="margin-bottom:16px;">Secondary Contact <span style="font-size:8px;font-weight:300;letter-spacing:0.05em;text-transform:none;">(Optional)</span></div>
+        <div class="fg fg3">
+          <div class="field">
+            <div class="f-label">Secondary Mobile</div>
+            <div class="fw"><input type="tel" name="secondaryMobile" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Secondary Contact Name</div>
+            <div class="fw"><input type="text" name="secondaryName" placeholder="Full name"></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Secondary Email ID</div>
+            <div class="fw"><input type="email" name="secondaryEmail" placeholder="name@company.com"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 5 Finance & Payment -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">05</div>
+          <div class="sec-meta">
+            <div class="sec-title">Finance &amp; Payment Details</div>
+            <div class="sec-desc">Payment terms and currency preferences</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="field f-full">
+            <div class="f-label">Reconciliation Account</div>
+            <div class="fw"><input type="text" name="reconAccount" placeholder="Reconciliation account number or name"></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Payment Terms (as per KH) <span class="req">*</span></div>
+            <div class="fw"><select name="paymentTermsKH" required><option value="">Select Payment Terms</option><option>Immediate</option><option>Net 30 Days</option><option>Net 45 Days</option><option>Net 60 Days</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Payment Terms (as per SAP) <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="paymentTermsSAP" placeholder="SAP payment term code" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Order Currency <span class="req">*</span></div>
+            <div class="fw"><select name="orderCurrency" required><option value="">Select Currency</option><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Freight Charges<span class="hint">Amount in selected currency</span></div>
+            <div class="fw"><input type="number" name="freightCharges" min="0" step="0.01" placeholder="0.00"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 6 Bank Details -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-num">06</div>
+          <div class="sec-meta">
+            <div class="sec-title">Bank Details</div>
+            <div class="sec-desc">Account information for payment processing</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="field">
+            <div class="f-label">Account Holder Name <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="accountHolderName" placeholder="As per bank records" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Branch Name <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="branchName" placeholder="Bank branch name" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Account Number <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="accountNo" placeholder="Bank account number" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">IFSC / Swift Code <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="ifscSwift" placeholder="IFSC or SWIFT code" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Bank Location <span class="req">*</span></div>
+            <div class="fw"><input type="text" name="bankLocation" placeholder="City where bank is located" required></div>
+          </div>
+          <div class="field">
+            <div class="f-label">Bank Country / Region <span class="req">*</span></div>
+            <div class="fw"><select name="bankCountry" required><option value="">Select Country</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>American Samoa</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Antarctica</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei Darussalam</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Congo, the Democratic Republic of the</option><option>Costa Rica</option><option>Côte d'Ivoire</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option selected>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Korea, Democratic People's Republic of</option><option>Korea, Republic of</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Lao People's Democratic Republic</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macao</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia, Federated States of</option><option>Moldova, Republic of</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russian Federation</option><option>Rwanda</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syrian Arab Republic</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania, United Republic of</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Türkiye</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Venezuela</option><option>Viet Nam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">State</div>
+            <div class="fw"><select name="bankState"><option value="">Select State</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli</option><option>Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+          </div>
+          <div class="field">
+            <div class="f-label">City</div>
+            <div class="fw"><input type="text" name="bankCity" placeholder="Bank city"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- § 7 Other -->
+      <div class="section" style="border-bottom:none;">
+        <div class="sec-head">
+          <div class="sec-num">07</div>
+          <div class="sec-meta">
+            <div class="sec-title">Other Information</div>
+            <div class="sec-desc">Communication preferences</div>
+          </div>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="field">
+            <div class="f-label">Language <span class="req">*</span></div>
+            <div class="fw"><select name="language" required><option value="">Select Language</option><option>English</option><option>Hindi</option><option>Regional</option></select></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /form-body -->
+
+    <!-- ══ SUBMIT ══ -->
+    <div class="form-footer">
+      <div class="foot-rule"><span>✦ ✦ ✦</span></div>
+      <p class="submit-note">All information is kept strictly confidential and used solely for vendor registration purposes.</p>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="btnTxt">Submit Vendor Application</span>
+        <div class="spinner" id="spin"></div>
+      </button>
+      <div class="copyright">© 2025 Sumu Stationery · All Rights Reserved</div>
+    </div>
+
+  </form>
+</div><!-- /letter-sheet -->
+</div><!-- /page-wrapper -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   GOOGLE SHEETS CONFIG
+   Replace with your deployed Apps Script URL
+══════════════════════════════════════════════ */
+const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+/* ── Progress bar ── */
+function updateProgress() {
+  const req = [...document.querySelectorAll('[required]:not([disabled])')];
+  const filled = req.filter(el => el.value.trim()).length;
+  document.getElementById('pf').style.width = req.length ? (filled / req.length * 100) + '%' : '0%';
+}
+document.addEventListener('input', updateProgress);
+document.addEventListener('change', updateProgress);
+
+/* ── Not Registered toggle ── */
+const notRegToggle = document.getElementById('notRegToggle');
+const notRegBox    = document.getElementById('notRegBox');
+const notRegChk    = document.getElementById('notReg');
+const compArea     = document.getElementById('complianceArea');
+
+notRegToggle.addEventListener('click', () => {
+  notRegChk.checked = !notRegChk.checked;
+  notRegBox.classList.toggle('on', notRegChk.checked);
+  const fields = compArea.querySelectorAll('input, select');
+  fields.forEach(f => {
+    f.disabled = notRegChk.checked;
+    if (notRegChk.checked) f.removeAttribute('required');
+    else if (['pan','gstin'].includes(f.name)) f.setAttribute('required','');
+  });
+  compArea.style.opacity = notRegChk.checked ? '0.35' : '1';
+  compArea.style.pointerEvents = notRegChk.checked ? 'none' : '';
+  updateProgress();
+});
+
+/* ── File upload labels ── */
+document.querySelectorAll('input[type="file"]').forEach(inp => {
+  inp.addEventListener('change', function() {
+    const el = document.getElementById(this.dataset.target);
+    if (el && this.files[0]) {
+      el.textContent = this.files[0].name;
+      el.style.color = 'var(--gold)';
+    }
+  });
+});
+
+/* ── Field validation highlight ── */
+document.querySelectorAll('[required]').forEach(el => {
+  el.addEventListener('blur', function() {
+    if (!this.value.trim()) this.style.borderBottomColor = 'rgba(155,44,44,0.6)';
+    else this.style.borderBottomColor = '';
+  });
+  el.addEventListener('input', function() {
+    if (this.value.trim()) this.style.borderBottomColor = '';
+  });
+});
+
+/* ── Toast ── */
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+  setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+/* ── Submit ── */
+document.getElementById('vf').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const reqs = [...this.querySelectorAll('[required]:not([disabled])')];
+  const invalid = reqs.filter(el => !el.value.trim());
+  if (invalid.length) {
+    invalid.forEach(el => { el.style.borderBottomColor = 'rgba(155,44,44,0.7)'; });
+    invalid[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('Please fill all required fields (' + invalid.length + ' missing)', 'error');
+    return;
+  }
+
+  const data = { submittedAt: new Date().toISOString() };
+  new FormData(this).forEach((v, k) => { if (!k.startsWith('upload')) data[k] = v; });
+
+  const btn = document.getElementById('submitBtn');
+  const txt = document.getElementById('btnTxt');
+  const sp  = document.getElementById('spin');
+  btn.disabled = true; txt.textContent = 'Submitting…'; sp.style.display = 'block';
+
+  if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+    await new Promise(r => setTimeout(r, 1600));
+    toast('⚠ Demo mode: Paste your Google Apps Script URL to enable saving', 'error');
+    btn.disabled = false; txt.textContent = 'Submit Vendor Application'; sp.style.display = 'none';
+    return;
+  }
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    toast('✓ Vendor application submitted successfully!', 'success');
+    this.reset();
+    document.getElementById('pf').style.width = '0%';
+    document.querySelectorAll('.upload-file').forEach(el => {
+      el.textContent = 'Click to choose file…'; el.style.color = '';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch {
+    toast('Submission failed. Please try again.', 'error');
+  } finally {
+    btn.disabled = false; txt.textContent = 'Submit Vendor Application'; sp.style.display = 'none';
+  }
+});
+</script>
+
+<!--
+╔══════════════════════════════════════════════════════════╗
+║         GOOGLE SHEETS INTEGRATION — SETUP GUIDE         ║
+╠══════════════════════════════════════════════════════════╣
+║                                                          ║
+║  STEP 1 — Create Google Sheet                            ║
+║  Go to sheets.google.com → create new sheet              ║
+║  Name it "Vendor Onboarding Responses"                   ║
+║  Add these headers in Row 1:                             ║
+║  submittedAt, vendorName, notRegistered, pan,            ║
+║  msmeCertNo, regNo, gstin, withholdingTax,               ║
+║  address1, address2, address3, postalCode, city,         ║
+║  country, state, stateCode, primaryMobile, primaryName,  ║
+║  primaryEmail, secondaryMobile, secondaryName,           ║
+║  secondaryEmail, reconAccount, paymentTermsKH,           ║
+║  paymentTermsSAP, orderCurrency, freightCharges,         ║
+║  accountHolderName, branchName, accountNo, ifscSwift,    ║
+║  bankLocation, bankCountry, bankState, bankCity, language║
+║                                                          ║
+║  STEP 2 — Create Apps Script                             ║
+║  In the sheet: Extensions → Apps Script → paste:         ║
+║                                                          ║
+║  function doPost(e) {                                    ║
+║    try {                                                  ║
+║      var s = SpreadsheetApp                              ║
+║        .getActiveSpreadsheet().getActiveSheet();         ║
+║      var d = JSON.parse(e.postData.contents);            ║
+║      var h = s.getRange(1,1,1,s.getLastColumn())         ║
+║                .getValues()[0];                          ║
+║      s.appendRow(h.map(k => d[k] || ''));                ║
+║      return ContentService                               ║
+║        .createTextOutput(JSON.stringify({ok:true}))      ║
+║        .setMimeType(ContentService.MimeType.JSON);       ║
+║    } catch(err) {                                        ║
+║      return ContentService                               ║
+║        .createTextOutput(JSON.stringify({err:err+''}))   ║
+║        .setMimeType(ContentService.MimeType.JSON);       ║
+║    }                                                     ║
+║  }                                                       ║
+║                                                          ║
+║  STEP 3 — Deploy as Web App                              ║
+║  Deploy → New Deployment → Type: Web App                 ║
+║  Execute as: Me | Access: Anyone → Deploy                ║
+║  Copy the Web App URL                                    ║
+║                                                          ║
+║  STEP 4 — Paste URL in this file                         ║
+║  Replace 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'              ║
+║  (top of the <script> block) with your URL               ║
+╚══════════════════════════════════════════════════════════╝
+-->
+</body>
+</html>
